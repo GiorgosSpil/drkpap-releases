@@ -1,16 +1,58 @@
-:root { color-scheme: light dark; --ink: #0B1F3A; --muted: #556072; --accent: #1557D6; --bg: #F2F4F7; --card: #FFFFFF; --line: #E1E5EB; }
-@media (prefers-color-scheme: dark) { :root { --ink: #E8EEF8; --muted: #9FB0C8; --accent: #5B9BFF; --bg: #0B1F3A; --card: #13294A; --line: #244063; } }
+/* The app's own look: its Slate palette, fonts and icon. The fonts are here, so no other site is asked for them. */
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("fonts/inter-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Noto Serif Display"; font-weight: 500; font-display: swap; src: url("fonts/noto-serif-display-latin-500-normal.woff2") format("woff2"); }
+
+:root {
+  color-scheme: light dark;
+  --bg: #f1f3f5;
+  --surface: #ffffff;
+  --text: #1e2631;
+  --text-body: #3a4454;
+  --text-2: #566070;
+  --link: #2757ab;
+  --border: #d6dce4;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1a1e25;
+    --surface: #242a33;
+    --text: #e7eaef;
+    --text-body: #c8ced8;
+    --text-2: #a4adba;
+    --link: #86b2f7;
+    --border: #39424f;
+  }
+}
+
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-main { max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; }
-header { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
-header img { width: 48px; height: 48px; }
-header a { color: inherit; text-decoration: none; font-size: 22px; font-weight: 600; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px 32px; }
-h1 { font-size: 30px; line-height: 1.2; margin: 0 0 16px; font-weight: 600; }
-h2 { font-size: 19px; margin: 28px 0 8px; }
+html { -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text-body); font: 16px/1.6 "Inter", system-ui, sans-serif; overflow-wrap: break-word; }
+main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+header { margin-bottom: 24px; }
+header a { display: inline-block; border-radius: 17px; line-height: 0; }
+header img { width: 72px; height: 72px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 40px 44px; }
+.card > :last-child { margin-bottom: 0; }
+h1, h2 { color: var(--text); font-family: "Noto Serif Display", Georgia, serif; font-weight: 500; }
+h1 { font-size: 34px; line-height: 1.15; margin: 0 0 12px; }
+h2 { font-size: 23px; line-height: 1.25; margin: 32px 0 10px; }
 p, li { margin: 0 0 12px; }
-ul { padding-left: 22px; }
-a { color: var(--accent); }
-.small { color: var(--muted); font-size: 14px; }
-footer { margin-top: 24px; color: var(--muted); font-size: 14px; }
+ul { margin: 0; padding-left: 20px; }
+li::marker { color: var(--text-2); }
+a { color: var(--link); text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+.small { color: var(--text-2); font-size: 14px; }
+footer { margin-top: 20px; padding: 0 4px; font-size: 14px; }
+footer a { display: inline-block; padding: 8px 0; font-weight: 600; text-decoration: none; }
+@media (hover: hover) { footer a:hover { text-decoration: underline; } }
+@media (hover: none) { a:active { opacity: 0.6; } }
+@media (max-width: 560px) {
+  main { padding: 24px 16px 40px; }
+  header { margin-bottom: 16px; }
+  header a { border-radius: 14px; }
+  header img { width: 60px; height: 60px; }
+  .card { border-radius: 18px; padding: 26px 22px; }
+  h1 { font-size: 30px; }
+  h2 { font-size: 21px; }
+}
